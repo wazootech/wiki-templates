@@ -519,9 +519,16 @@ th {
   border-radius: 2px;
 }
 
+/* The infobox is also a .page-meta; keep it level with the opening text. */
+.infobox.page-meta,
+#article-top .infobox h2 {
+  margin-top: 0;
+}
+
 .infobox dl {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  /* Property names get the width they need, up to just over half the box. */
+  grid-template-columns: fit-content(55%) minmax(0, 1fr);
   gap: 8px 12px;
   padding: 0 4px;
 }
@@ -557,6 +564,7 @@ th {
 }
 
 .infobox-list > li {
+  margin: 0;
   min-width: 0;
   max-width: 100%;
 }
@@ -583,8 +591,9 @@ th {
 }
 
 .infobox-dict-row {
-  display: grid;
-  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  /* The value drops below its key when there is no room beside it. */
+  display: flex;
+  flex-wrap: wrap;
   gap: 4px 8px;
   padding: 4px 6px;
   background: #ffffff;
@@ -597,11 +606,14 @@ th {
 }
 
 .infobox-dict-row > span:last-child {
+  flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.infobox-key {
+.infobox-dict-row > .infobox-key {
+  flex: 0 1 auto;
+  min-width: 0;
   font-weight: 600;
   color: #54595d;
   overflow-wrap: anywhere;
@@ -617,7 +629,7 @@ th {
   font-size: 0.85em;
   border-radius: 4px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
 }
 
@@ -628,10 +640,16 @@ th {
 
 .catlinks-list {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   list-style: none;
   padding: 0 !important;
   margin: 0 !important;
+  font-size: inherit;
+}
+
+.catlinks-item {
+  margin: 0;
 }
 
 .catlinks-item::after {
@@ -724,6 +742,8 @@ textarea.wiki-textarea:focus {
 
 /* Backlinks / outline sections in Read view */
 .page-meta {
+  /* Panels below the article sit beside a floated infobox, not under it. */
+  display: flow-root;
   background: #f8f9fa;
   border: 1px solid #eaecf0;
   border-radius: 6px;

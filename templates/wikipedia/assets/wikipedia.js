@@ -274,7 +274,23 @@ document.getElementById('search-suggestions').addEventListener('click', function
   }
 });
 
+// A name too long for the infobox (schema:alternativeHeadline) wraps after its
+// prefix or between words, not in the middle of one.
+function addNameBreaks() {
+  var names = '.infobox dt, .infobox dd, .infobox-key, .infobox-dict-row > span';
+  document.querySelectorAll(names).forEach(function(el) {
+    if (el.children.length || !/^[\w-]+:[A-Za-z]\w*$/.test(el.textContent)) return;
+    var parts = el.textContent.split(/(?<=:)|(?<=[a-z])(?=[A-Z])/);
+    el.replaceChildren();
+    parts.forEach(function(part, idx) {
+      if (idx) el.appendChild(document.createElement('wbr'));
+      el.append(part);
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+  addNameBreaks();
   var savedState = localStorage.getItem('wiki_toc_visible');
   var list = document.getElementById('toc-list');
   var toggleBtn = document.getElementById('toggleTocBtn');
