@@ -6,7 +6,7 @@
  *
  * The layout in `layouts/wikipedia.html` owns its token vocabulary and its
  * look; the page loop, metadata panels, infobox, TOC and asset copy are the
- * engine's `buildThemedSite` (`@wazoo/wiki/theme`, 0.7.0+). This file only
+ * engine's `buildThemedSite` (`@wazootech/wiki/theme`, 0.7.0+). This file only
  * adds Prism highlighting for the RDF metadata panels.
  */
 
@@ -18,7 +18,7 @@ import {
   Config,
   escapeHtml,
   type MetadataView,
-} from "@wazoo/wiki/theme";
+} from "@wazootech/wiki/theme";
 import Prism from "prismjs";
 import "prismjs/components/prism-turtle.js";
 import "prismjs/components/prism-json.js";

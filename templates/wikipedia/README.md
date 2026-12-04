@@ -9,7 +9,7 @@ You don't need to start from scratch — add Wikipedia-themed wiki pages to any 
 ### 1. Install the Wiki CLI
 
 ```bash
-pip install wazootech-wiki==0.7.2
+pip install wazootech-wiki==0.7.4
 ```
 
 The theme build additionally needs [Bun](https://bun.sh) (`bun --version`).
@@ -107,9 +107,9 @@ Copy `.github/workflows/ci.yml` from this repo to run `wiki fmt --check`, `wiki 
 - `wiki/` — Contains markdown files with semantic frontmatter.
 - `assets/` — Static assets (CSS, JS, logo) for the Wikipedia theme.
 - `layouts/` — Token-based layout template for the Wikipedia theme.
-- `build.ts` — Build script rendering the theme via `@wazoo/wiki/theme`.
+- `build.ts` — Build script rendering the theme via `@wazootech/wiki/theme`.
 - `package.json` — The build's pinned dependencies.
-- `bunfig.toml` — Where Bun fetches JSR packages, and the release delay.
+- `bunfig.toml` — How long Bun waits before it installs a new release.
 - `queries/` — Saved SPARQL queries for recurring questions.
 - `.gitattributes` — Forces LF line endings so `wiki fmt` results are stable on every platform.
 

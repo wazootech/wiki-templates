@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Wiki CLI
-        run: pip install wazootech-wiki==0.7.2
+        run: pip install wazootech-wiki==0.7.4
 
       - name: Validate all templates
         run: bash scripts/validate-all.sh

@@ -5,12 +5,13 @@ The pins this repo carries, and where they live (the `Downstream templates`
 rule in wazootech/wiki's AGENTS.md is what this automates):
 
   templates/**/.github/workflows/*.yml   wazootech-wiki==<version>  (PyPI)
-  templates/*/package.json               npm:@jsr/wazoo__wiki@<version>  (JSR,
+  templates/*/package.json               "@wazootech/wiki": "<version>"  (npm,
                                          what a scaffolded site builds with)
-  package.json (repo root)               the same JSR pin, what Bun installs to
+  package.json (repo root)               the same npm pin, what Bun installs to
                                          type check the template; bun.lock
                                          follows it
-  templates/**/*.md                      the first two syntaxes, in prose
+  templates/**/*.md                      the PyPI pin, and @wazootech/wiki@<version>,
+                                         in prose
 
 The monorepo's own `.github/workflows/*.yml` installs the same CLI, so it is
 scanned too: pinning the templates newer than the engine the repository's CI
@@ -18,7 +19,7 @@ installs would validate templates against a stale engine.
 
 Markdown is in scope because a template's README repeats the install pin in
 prose (`pip install wazootech-wiki==<version>`); a bump that leaves that
-behind is the same stale pin in a second language. Only the two pin syntaxes
+behind is the same stale pin in a second language. Only the pin syntaxes
 above are ever rewritten, and `assert-diff` fails if a bump changes anything
 else on a line (`bun.lock` is excluded from that comparison: the workflow
 regenerates it with `bun install` after a bump, and its lines carry hashes).
@@ -48,11 +49,9 @@ import urllib.request
 from pathlib import Path
 
 PYPI_PACKAGE = "wazootech-wiki"
-JSR_PACKAGE = "@wazoo/wiki"
-# The same JSR package as Bun installs it, through JSR's npm compatibility layer.
-NPM_JSR_ALIAS = "npm:@jsr/wazoo__wiki"
+NPM_PACKAGE = "@wazootech/wiki"
 PYPI_URL = f"https://pypi.org/pypi/{PYPI_PACKAGE}/json"
-JSR_URL = "https://jsr.io/@wazoo/wiki/meta.json"
+NPM_URL = f"https://registry.npmjs.org/{NPM_PACKAGE}/latest"
 
 # A version starts with a digit and ends at a quote, space, or '/'.
 VERSION = r"[0-9][0-9A-Za-z.\-+]*"
@@ -65,9 +64,12 @@ PIN_PATTERNS = (
         re.compile(rf"(?P<package>{re.escape(PYPI_PACKAGE)}==)(?P<version>{VERSION})"),
     ),
     (
-        f"{NPM_JSR_ALIAS}@",
-        "jsr",
-        re.compile(rf"(?P<package>{re.escape(NPM_JSR_ALIAS)}@)(?P<version>{VERSION})"),
+        NPM_PACKAGE,
+        "npm",
+        # In a package.json, or name@version in prose.
+        re.compile(
+            rf'(?P<package>{re.escape(NPM_PACKAGE)}(?:@|"\s*:\s*"))(?P<version>{VERSION})'
+        ),
     ),
 )
 
@@ -120,11 +122,11 @@ def latest_pypi() -> str:
     return version
 
 
-def latest_jsr() -> str:
-    """Latest published version on JSR (meta.json 'latest')."""
-    version = get_json(JSR_URL).get("latest")
+def latest_npm() -> str:
+    """Latest published version on npm (the 'latest' tag)."""
+    version = get_json(NPM_URL).get("version")
     if not version:
-        raise SystemExit(f"error: no latest in {JSR_URL}")
+        raise SystemExit(f"error: no version in {NPM_URL}")
     return version
 
 
@@ -461,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
         "--github-output",
         type=Path,
         default=None,
-        help="append step outputs (changed, latest_pypi, latest_jsr) to this file",
+        help="append step outputs (changed, latest_pypi, latest_npm) to this file",
     )
     args = parser.parse_args(argv)
 
@@ -475,7 +477,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.offline:
         print("offline: registry lookups skipped, published versions unknown")
     else:
-        latest = {"pypi": latest_pypi(), "jsr": latest_jsr()}
+        latest = {"pypi": latest_pypi(), "npm": latest_npm()}
     drift = drift_of(data["entries"], latest)
 
     if args.command == "scan":
@@ -485,7 +487,7 @@ def main(argv: list[str] | None = None) -> int:
                 "changed": "unknown",
                 "drift": "true" if drift["behind"] else "false",
                 "latest_pypi": latest.get("pypi", ""),
-                "latest_jsr": latest.get("jsr", ""),
+                "latest_npm": latest.get("npm", ""),
             },
             args.github_output,
         )
@@ -509,7 +511,7 @@ def main(argv: list[str] | None = None) -> int:
             {
                 "changed": "false",
                 "latest_pypi": latest.get("pypi", ""),
-                "latest_jsr": latest.get("jsr", ""),
+                "latest_npm": latest.get("npm", ""),
             },
             args.github_output,
         )
@@ -529,7 +531,7 @@ def main(argv: list[str] | None = None) -> int:
         {
             "changed": "true",
             "latest_pypi": latest.get("pypi", ""),
-            "latest_jsr": latest.get("jsr", ""),
+            "latest_npm": latest.get("npm", ""),
         },
         args.github_output,
     )
