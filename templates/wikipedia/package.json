@@ -6,7 +6,7 @@
     "build": "bun build.ts"
   },
   "dependencies": {
-    "@wazoo/wiki": "npm:@jsr/wazoo__wiki@0.7.2",
+    "@wazootech/wiki": "0.7.4",
     "prismjs": "1.30.0"
   }
 }

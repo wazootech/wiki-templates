@@ -28,8 +28,8 @@ bun build.ts
 ## Keeping pins current
 
 Every template pins the Wiki CLI it is built against: `wazootech-wiki==<version>`
-in its workflows and prose, `npm:@jsr/wazoo__wiki@<version>` in its
-`package.json`. The repo-root `package.json` repeats that JSR pin so Bun can type
+in its workflows and prose, the npm package `@wazootech/wiki` in its
+`package.json`. The repo-root `package.json` repeats that npm pin so Bun can type
 check `build.ts`; `scripts/check-template-deps.ts` fails CI when
 the two drift.
 `scripts/wiki-pins.py` is the single place that knows where those pins live:
