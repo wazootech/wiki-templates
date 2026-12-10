@@ -11,7 +11,7 @@
     "ci": "bun run fmt:check && bun run lint && bun run check && bun run check:deps"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.4",
     "@types/prismjs": "1.26.5",
     "@wazootech/wiki": "0.7.4",
     "oxlint": "1.95.0",
