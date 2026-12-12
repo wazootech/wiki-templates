@@ -70,6 +70,8 @@ cp build.ts package.json bunfig.toml .
 
 You need `build.ts`, `package.json`, `bunfig.toml`, `layouts/wikipedia.html`, `assets/wikipedia.css`, `assets/wikipedia.js`, and `assets/logo.svg`.
 
+Copy [`.editorconfig`](https://github.com/wazootech/wiki-templates/blob/main/templates/wikipedia/.editorconfig) and [`.gitattributes`](https://github.com/wazootech/wiki-templates/blob/main/templates/wikipedia/.gitattributes) into your project root, or merge their settings into your existing files. Do this even if you used `wiki init --template wikipedia`, which skips both files.
+
 ### 4. Add semantic frontmatter to your markdown
 
 In `wiki/Your_Page.md`:
@@ -99,7 +101,7 @@ Output goes to `_site/`. The built pages land under a folder matching your `site
 
 ### 6. (Optional) Add CI checks
 
-Copy `.github/workflows/ci.yml` from this repo to run `wiki fmt --check`, `wiki check --strict`, `wiki lint --strict`, and `wiki render --check` on every push.
+Copy `.github/workflows/ci.yml` and `scripts/check-encoding.py` from the template. CI reports files under `wiki/` that start with a UTF-8 byte order mark (BOM) before it runs `wiki fmt --check`, `wiki check --strict`, `wiki lint --strict`, and `wiki render --check` on every push.
 
 ## Layout
 
@@ -111,7 +113,8 @@ Copy `.github/workflows/ci.yml` from this repo to run `wiki fmt --check`, `wiki 
 - `package.json` — The build's pinned dependencies.
 - `bunfig.toml` — How long Bun waits before it installs a new release.
 - `queries/` — Saved SPARQL queries for recurring questions.
-- `.gitattributes` — Forces LF line endings so `wiki fmt` results are stable on every platform.
+- `.editorconfig` — Sets UTF-8 without a BOM, LF line endings, and a final newline in supported editors.
+- `.gitattributes` — Keeps committed text files on LF across platforms. Save pages as UTF-8 without a BOM even if your editor ignores `.editorconfig`.
 
 ## Commands
 
