@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: "3.15"
       - run: pip install wazootech-wiki==0.7.4
+      - name: Check wiki file encoding
+        run: python3 scripts/check-encoding.py
       - name: Check formatting
         run: wiki -c wiki.yml fmt --check
       - name: Check wiki integrity
@@ -30,4 +32,5 @@ jobs:
       - name: Build site
         run: bun install && bun build.ts
       - name: Check for leftover wiki tokens
-        run: ! grep -R "%wiki\." _site
+        run: |
+          ! grep -R "%wiki\." _site

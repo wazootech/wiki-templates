@@ -26,7 +26,10 @@ bun install
 bun build.ts
 ```
 
-`templates/wikipedia/README.md` covers installation, assets, and deployment.
+After scaffolding, copy the template's [.editorconfig](templates/wikipedia/.editorconfig)
+and [.gitattributes](templates/wikipedia/.gitattributes) into your project root
+or merge their settings into your existing files. See the
+[template README](templates/wikipedia/README.md) for installation, assets, and deployment.
 
 ## Keeping pins current
 

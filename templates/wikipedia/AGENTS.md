@@ -41,6 +41,7 @@ content/wiki repo: the operating surface is Markdown under `wiki/`, a `wiki.yml`
 
 ## Style guidelines
 
+- Save pages as UTF-8 without a byte order mark (BOM). See [wiki#312](https://github.com/wazootech/wiki/issues/312).
 - ATX `#` headings only (no Setext underlines).
 - Title case for H1, sentence case for H2+.
 - Standard Markdown links (`[Team](wiki/Team.md)`); no Obsidian-style wikilinks.
@@ -56,6 +57,7 @@ content/wiki repo: the operating surface is Markdown under `wiki/`, a `wiki.yml`
 After meaningful edits, run:
 
 - `git diff --check`
+- `python3 scripts/check-encoding.py`
 - `wiki -c wiki.yml fmt --check`
 - `wiki -c wiki.yml lint --strict`
 - `wiki -c wiki.yml check --strict`

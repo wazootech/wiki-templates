@@ -9,6 +9,10 @@ for cfg in templates/*/wiki.yml templates/*/docs/wiki.yml templates/*/sample/wik
   tpl="${cfg#templates/}"; tpl="${tpl%%/*}"
   count=$((count + 1))
   echo "=== $tpl ($cfg) ==="
+  if ! python3 "templates/$tpl/scripts/check-encoding.py"; then
+    failed=1
+    continue
+  fi
   wiki -c "$cfg" fmt --check       || failed=1
   wiki -c "$cfg" lint --strict -v  || failed=1
   wiki -c "$cfg" check --strict -v || failed=1
