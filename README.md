@@ -8,6 +8,9 @@ Starter templates for [Wiki CLI](https://github.com/wazootech/wiki).
 |----------|-------------|-------|
 | [wikipedia](templates/wikipedia/) | Wikipedia-themed static site builder on the Wiki CLI theme API | Bun, TypeScript |
 
+If a template has a page in [Wazoo comparisons](https://docs.wazoo.dev/comparisons/index),
+link to it in the template README with a one-line positioning note.
+
 ## Quick start
 
 ```bash
@@ -83,3 +86,6 @@ This repository held twelve templates; eleven were retired on 2026-10-14
 ([#64](https://github.com/wazootech/wiki-templates/issues/64)): `astro`,
 `camunda`, `cocoindex`, `generic`, `holocron`, `llm-wiki`, `mintlify`, `nextjs`,
 `quartz`, `workspace-cli`, `yasgui`. Their history remains in this repository.
+
+The [CocoIndex comparison](https://docs.wazoo.dev/comparisons/cocoindex) and
+[LLM Wiki comparison](https://docs.wazoo.dev/comparisons/llm-wiki) are still available.
