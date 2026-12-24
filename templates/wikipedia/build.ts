@@ -13,9 +13,10 @@
 import { dirname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { Wiki } from "@wazootech/wiki";
 import {
   buildThemedSite,
-  Config,
+  type Config,
   escapeHtml,
   type MetadataView,
 } from "@wazootech/wiki/theme";
@@ -76,7 +77,8 @@ function parseOutputDir(args: string[]): string {
 }
 
 if (import.meta.main) {
-  const config = Config.load(join(TEMPLATE_DIR, "wiki.yml"));
+  // Wiki.load adds the pages of installed `sources`; Config.load does not.
+  const { config } = Wiki.load(join(TEMPLATE_DIR, "wiki.yml"));
   const written = await buildSiteToOutputDir(
     config,
     parseOutputDir(process.argv.slice(2)),
